@@ -1,0 +1,18 @@
+{
+  "id": "crucible-content",
+  "title": "Crucible Content",
+  "description": "Original playtest content for the Crucible game system.",
+  "version": "0.1.0",
+  "compatibility": {"minimum": "14.371", "verified": "14"},
+  "relationships": {"systems": [{"id": "crucible", "type": "system", "compatibility": {"minimum": "0.12.0", "verified": "0.12.0"}}]},
+  "packs": [
+    {
+      "name": "talents",
+      "label": "Crucible Content — Talents",
+      "path": "packs/talents",
+      "type": "Item",
+      "system": "crucible",
+      "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}
+    }
+  ]
+}

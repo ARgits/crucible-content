@@ -1,0 +1,16 @@
+{
+  "name": "crucible-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "package": "npm run build && npm test && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "3.0.3",
+    "fflate": "0.8.2"
+  }
+}

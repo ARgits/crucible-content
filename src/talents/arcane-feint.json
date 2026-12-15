@@ -1,0 +1,39 @@
+{
+  "_key": "!items!ArcaneFeint00001",
+  "_id": "ArcaneFeint00001",
+  "name": "Arcane Feint",
+  "type": "talent",
+  "img": "icons/magic/light/orb-shadow-blue.webp",
+  "effects": [],
+  "system": {
+    "description": "<p>Бросьте короткую вспышку в сторону от настоящего удара, чтобы на миг открыть брешь в защите противника.</p>",
+    "nodes": ["intdex1"],
+    "keywords": ["playstyle.utility", "target.willpower", "skill.deception"],
+    "training": "",
+    "iconicSpells": 0,
+    "actions": [
+      {
+        "id": "arcaneFeint",
+        "name": "Arcane Feint",
+        "img": "icons/magic/light/orb-shadow-blue.webp",
+        "description": "<p>Потратьте 1 действие и 1 Focus. Сделайте проверку Обмана против Воли одного противника в пределах 10 футов. При успехе наложите Exposed на 1 ход. Финт не наносит урона и не включает удар оружием. Exposed пользуются и союзники: это пробный вариант для Crucible, не перенос правил GURPS один в один.</p>",
+        "condition": "",
+        "tags": ["harmless", "skill", "deception", "willpower"],
+        "cost": {"action": 1, "focus": 1, "heroism": 0, "weapon": false, "hands": 0},
+        "range": {"minimum": null, "maximum": 10, "weapon": false},
+        "target": {"type": "single", "number": 1, "scope": 3, "self": false},
+        "effects": [
+          {
+            "name": "Arcane Feint — Exposed",
+            "scope": 3,
+            "statuses": ["exposed"],
+            "duration": {"value": 1, "units": "rounds", "expiry": "turnEnd", "expired": false},
+            "result": {"type": "success", "all": false},
+            "system": {"changes": [], "dot": [], "maintenance": {"cost": null, "hands": 0}, "regions": [], "summons": [], "properties": []}
+          }
+        ],
+        "summon": null
+      }
+    ]
+  }
+}
