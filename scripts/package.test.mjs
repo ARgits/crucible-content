@@ -19,7 +19,8 @@ test('talent IDs and actions are valid and unique', async () => {
     assert(!ids.has(item._id));
     ids.add(item._id);
     assert.equal(item.type, 'talent');
-    assert(item.system.nodes.length);
+    if (item._id !== 'FrostRayRider001') assert(item.system.nodes.length);
+    else assert.deepEqual(item.system.nodes, []);
     for (const action of item.system.actions) {
       assert(!actions.has(action.id));
       actions.add(action.id);
@@ -28,6 +29,7 @@ test('talent IDs and actions are valid and unique', async () => {
     }
   }
   assert(ids.has('ArcaneFeint00001'));
+  assert(ids.has('FrostRayRider001'));
   assert(actions.has('arcaneFeint'));
 });
 
@@ -42,8 +44,14 @@ test('compiled LevelDB pack round-trips Arcane Feint without changing its rules'
     await cp(join(stage, manifest.packs[0].path), database, { recursive: true });
     await extractPack(database, extracted);
     const files = await readdir(extracted);
-    assert.equal(files.length, 1);
-    const item = await json(join(extracted, files[0]));
+    assert.equal(files.length, 2);
+    const items = await Promise.all(files.map(file => json(join(extracted, file))));
+    const item = items.find(item => item._id === source._id);
+    const rider = items.find(item => item._id === 'FrostRayRider001');
+    assert.deepEqual(rider.system, (await json(join(root, 'src', 'talents', 'frost-ray-rider.json'))).system);
+    assert.deepEqual(manifest.esmodules, ['scripts/runtime/frost-ray.mjs']);
+    assert.equal(await readFile(join(stage, manifest.esmodules[0]), 'utf8'),
+      await readFile(join(root, manifest.esmodules[0]), 'utf8'));
     assert.equal(item._id, source._id);
     assert.deepEqual(item.system, source.system);
     const action = item.system.actions[0];

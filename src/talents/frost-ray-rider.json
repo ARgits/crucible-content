@@ -1,0 +1,17 @@
+{
+  "_id": "FrostRayRider001",
+  "_key": "!items!FrostRayRider001",
+  "name": "Морозный луч: ледяной след",
+  "type": "talent",
+  "img": "icons/magic/water/projectiles-ice-explosion.webp",
+  "system": {
+    "description": "<p>Когда вы попадаете заклинанием, собранным из руны «Мороз» и жеста «Луч», цель получает состояние «Замедлен» до конца своего следующего хода. При критическом попадании вместо этого цель «Замерзает» на тот же срок: она замедлена и получает штатный периодический урон холодом. Промах не накладывает эффект. Не меняет другие сочетания рун и жестов.</p>",
+    "keywords": ["playstyle.spellcraft", "damageType.cold"],
+    "nodes": [],
+    "actions": [],
+    "spellcraft": "",
+    "iconicSpells": 0
+  },
+  "effects": [],
+  "flags": {}
+}
