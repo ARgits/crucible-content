@@ -20,3 +20,38 @@ npm run package
 ```
 
 Исходники талантов лежат в `src/talents`. Команда собирает LevelDB через Foundry CLI, извлекает обратно тестовую запись для сверки и создаёт ZIP. Бинарная база, содержимое рабочих миров и сборки в Git не хранятся.
+
+## Морозный луч: ледяной след (0.2.0)
+
+Пассивный тестовый талант для Crucible 0.12.0. После обновления модуля
+`crucible-content` добавьте талант только нужному герою. Талант не занимает
+узел и не расходует очки. Arcane Feint остаётся в комплекте без изменений.
+
+Старого героя переимпортировать не требуется. После перезапуска мира выделите
+один токен героя на сцене. От имени ведущего выполните в консоли:
+
+```js
+{
+  const tokens = canvas.tokens.controlled;
+  if (tokens.length !== 1 || tokens[0].actor?.type !== 'hero') {
+    throw new Error('Выделите ровно один токен героя');
+  }
+  const actor = tokens[0].actor;
+  const id = 'FrostRayRider001';
+  const talent = await game.packs.get('crucible-content.talents')?.getDocument(id);
+  if (!talent) throw new Error('Проверьте, что Crucible Content 0.2.0 включён');
+  if (!actor.items.has(id)) {
+    const data = game.items.fromCompendium(talent, {clearFolder: true, clearOwnership: true, keepId: true});
+    delete data.ownership;
+    await actor.createEmbeddedDocuments('Item', [data], {keepId: true});
+  }
+}
+```
+
+Проверка в активном бою: используйте Cast Spell → Frost + Ray на цели
+с ненулевым запасом здоровья. При промахе цели состояние не меняется;
+обычное попадание даёт «Замедлен» без периодического урона;
+крит даёт «Замерзает», включая замедление и штатный урон холодом в начале
+хода цели. Оба эффекта рассчитаны до конца следующего хода цели.
+На каждую цель луча результат определяется отдельно. Остальные комбинации
+рун и жестов не получают дополнительного эффекта.
