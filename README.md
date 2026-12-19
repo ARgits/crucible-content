@@ -40,7 +40,11 @@ npm run package
   const id = 'FrostRayRider001';
   const talent = await game.packs.get('crucible-content.talents')?.getDocument(id);
   if (!talent) throw new Error('Проверьте, что Crucible Content 0.2.0 включён');
-  if (!actor.items.has(id)) await actor.addTalent(talent);
+  if (!actor.items.has(id)) {
+    const data = game.items.fromCompendium(talent, {clearFolder: true, clearOwnership: true, keepId: true});
+    delete data.ownership;
+    await actor.createEmbeddedDocuments('Item', [data], {keepId: true});
+  }
 }
 ```
 
